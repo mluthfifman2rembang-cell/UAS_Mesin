@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Center Dishub - Prediksi</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #eef2f3; padding: 20px; }
+        .main-container { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; max-width: 900px; margin: auto; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; margin-top: 0; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        label { font-weight: 600; margin-top: 12px; display: block; color: #34495e; }
+        input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #bdc3c7; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; margin-top: 25px; background-color: #2980b9; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; transition: 0.3s; }
+        button:hover { background-color: #1a5276; }
+        
+        /* Gaya Hasil */
+        .result-box { text-align: center; padding: 20px; background: #d4edda; color: #155724; border-radius: 8px; border: 1px solid #c3e6cb; }
+        .result-title { font-size: 24px; font-weight: bold; }
+        .result-volume { font-size: 18px; color: #555; margin-top: 10px; }
+
+        /* Gaya Tabel Keterangan */
+        .info-box { margin-top: 25px; padding: 15px; background: #f8f9fa; border-left: 5px solid #2980b9; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #dee2e6; padding: 8px; text-align: center; }
+        th { background-color: #e9ecef; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="card">
+        <h2>Input Data Cuaca & Waktu</h2>
+        <form action="/predict" method="POST">
+            <label>Suhu (Kelvin):</label> 
+            <input type="number" step="any" name="temp" placeholder="Contoh: 290.5" required>
+            
+            <label>Curah Hujan (mm):</label> 
+            <input type="number" step="any" name="rain_1h" placeholder="Contoh: 0.0" required>
+            
+            <label>Curah Salju (mm):</label> 
+            <input type="number" step="any" name="snow_1h" placeholder="Contoh: 0.0" required>
+            
+            <label>Tutupan Awan (%):</label> 
+            <input type="number" name="clouds_all" placeholder="Contoh: 75" required>
+            
+            <label>Jam (0-23):</label> 
+            <input type="number" name="hour" placeholder="Contoh: 17" required>
+            
+            <label>Hari (0=Senin, 6=Minggu):</label> 
+            <input type="number" name="day" placeholder="Contoh: 4" required>
+            
+            <button type="submit">Prediksi Kondisi</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Hasil Prediksi</h2>
+        
+        {% if prediction_text %}
+            <div class="result-box">
+                <div class="result-title">{{ prediction_text }}</div>
+                <div class="result-volume">{{ volume_text }}</div>
+            </div>
+        {% else %}
+            <p style="color: #777; text-align: center; padding: 20px;">Masukkan data di samping untuk melihat hasil prediksi.</p>
+        {% endif %}
+
+        <div class="info-box">
+            <h3>Keterangan Indikator</h3>
+            <table>
+                <tr><th>Kategori</th><th>Volume Kendaraan</th></tr>
+                <tr><td>Lancar</td><td>&lt; 2.000</td></tr>
+                <tr><td>Sedang</td><td>2.000 - 3.999</td></tr>
+                <tr><td>Macet</td><td>&ge; 4.000</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
