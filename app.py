@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request
 import pickle
+import os
 import numpy as np
 from tensorflow.keras.models import load_model
 
@@ -7,8 +8,11 @@ app = Flask(__name__)
 
 # 1. Load Model ANN dan Scaler yang sudah dilatih
 # Pastikan nama file ini sama persis dengan yang kamu download dari Colab
-model = load_model('model_ann.h5')
-with open('scaler.pkl', 'rb') as f:
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+model = load_model(os.path.join(BASE_DIR, "model_ann.h5"))
+
+with open(os.path.join(BASE_DIR, "scaler.pkl"), "rb") as f:
     scaler = pickle.load(f)
 
 # Rute utama (Halaman Form)
@@ -54,4 +58,4 @@ def predict():
         return render_template('index.html', prediction_text=f'Error: {str(e)}')
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=7860)
